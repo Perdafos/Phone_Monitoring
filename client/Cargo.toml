@@ -1,0 +1,37 @@
+[package]
+name = "client"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+proto = { path = "../proto" }
+android-activity = { version = "0.6", features = ["native-activity"] }
+ndk = { version = "0.9", features = ["media"] }
+log = "0.4"
+android_logger = "0.14"
+
+# Dibangun dengan `cargo apk` (tanpa Java/Kotlin sama sekali).
+[package.metadata.android]
+package = "id.phonemonitor"
+apk_name = "PhoneMonitor"
+build_targets = ["aarch64-linux-android"]
+
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 33
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.INTERNET"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+
+[package.metadata.android.application]
+label = "Phone Monitor"
+theme = "@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"
+
+[package.metadata.android.application.activity]
+orientation = "sensorLandscape"
